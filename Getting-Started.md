@@ -28,8 +28,7 @@ The subdirectory "ip" contains functional HLS project files that can be opened d
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/c_syth.jpg)
 
 * After the C synthesis is ran and passes, and you are satisfied with the performance of the design. The IP design can be exported as an RTL (register transfer level) to be imported into the Vivado block design. You can choose from VHDL or Verilog for the source file code types for the RTL export. We use VHDL in this design as our preference. Once the RTL export is complete, the IP core generation is completed and you can move to additional IP cores or move into the Vivado block design.
-https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/export_RTL.jpg
-
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/export_RTL.jpg)
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/export_RTL_dialog.jpg)
 
 
