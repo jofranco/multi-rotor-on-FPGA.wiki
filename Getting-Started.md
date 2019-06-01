@@ -16,7 +16,7 @@ The subdirectory "ip" contains functional HLS project files that can be opened d
 
 ## 
 
-# Creating a Vivado Block Design and Generating a Bitstream
+## Creating a Vivado Block Design and Generating a Bitstream
 
 
 
