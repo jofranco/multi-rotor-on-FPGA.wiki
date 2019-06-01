@@ -1,10 +1,10 @@
 # OVERVIEW
 
-This document will help guide you through the Pynq-copter repository, as well as go through the process of synthesizing the HLS IP cores, creating a block design with the IP core, synthesizing the block design to generate a bitstream, and finally, downloading the bitstream as an overlay on the Pynq-Z1 board using Jupyter Notebooks using the Pynq-copter repository. Keep in mind this guide is based off a Linux operating system. **For downloading instructions, refer to the “Download dependencies” document in the PYNQ-HLS tutorials: https://github.com/drichmond/PYNQ-HLS/blob/master/tutorial/notebooks/io/2-Creating-A-Vivado-HLS-Core.ipynb
+This getting started page will help guide you through the Multi-Rotor-on-FPGA repository, as well as guide you through the process of synthesizing the HLS IP Cores used in this design, creating a custom Vivado block design with the IP Cores, synthesizing the Vivado block design to generate a bit stream, and loading the bit stream as an overlay on the PYNQ-Z1 board using Jupyter Notebooks. All HLS IP has been created with Vivado version 2018.2 on a Windows 10 based operating system.
 
 # Repository
 
-This pynq-copter repository has two primary folders: The “pynqcopter” folder directory contains the generated bitstreams of a completed block design, or “overlays”, that can be flashed onto the PYNQ-Z1 board. It also contains an “IP” folder directory containing synthesized HLS IP Cores added to the Vivado IP library for easy access and integration into a Vivado block design. The “notebooks” folder directory contains .ipynb files, or Jupyter Notebooks, that are used in Jupyter Notebooks to activate and interact with the overlays on the Pynq-Z1 board.
+This X8 Multirotor repository contains two (2) main folders: "test_projects" directory containing various generated bit streams, test block designs, and test Jupyter Notebooks for the IP cores while they are/were being worked on, and "X8_multirotor_Master" which contains the generated bit streams of a completed X8 block design and the HLS IP Cores source files/projects. The individual HLS IP Cores are in the subdirectory "ip" for easy access and integration into a Vivado block design. The subdirectory "Notebooks" contains .ipynb files (Jupyter Notebooks) that are used in the [Jupyter Notebooks application](https://jupyter.org/) to initialize and interact with the overlays on the PYNQ-Z1 board.
 
 # Prerequisites
 
