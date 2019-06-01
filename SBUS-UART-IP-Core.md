@@ -1,12 +1,12 @@
 # Overview
 
-*hex example (delete when done):*
+**hex example (delete when done):**
 
 Being able to receive and utilize sensor data is important for any intelligent system. For the hexcopter to obtain its attitude in space, angular velocity, and altitude it must rely on input from our Adafruit BNO055 IMU and BME280 Barometer. To get this data, we first needed to establish communication with the sensors via I2C. The PYNQ-Z1 board already contains an Arduino style pinout, including the SCL and SDA pins required for I2C communication. This paper will discuss the AXI IIC Bus Interface required to obtain reading from the sensor via I2C, and how to send and receive messages using this interface.
 
 # Interface
 
-*hex example (delete when done):*
+**hex example (delete when done):**
 
 To get started, take a look at the AXI IIC Bus Interface documentation referenced below. This is what will be used to start communication to and from any devices connected to the PYNQ board. In the I2C IIC bus you’ll be interfacing with the following:
 RX FIFO (reg. 0x10C) — where your received data will end up
@@ -25,18 +25,18 @@ Now you should be able to read the received bytes sequentially from the RX FIFO.
 
 # Function
 
-*hex example (delete when done):*
+**hex example (delete when done):**
 
 The operation of this IP core is rather simple. It takes in for input and output the line to the IIC AXI interconnect module. We ask for and receive data from our IMU and barometer, compute the received data stream to the correct output format and output data to be used by the normalizer IP core. You will have to look at the data sheet if you’d like to request additional data, or when interacting with a different sensor module to appropriately convert received raw values to their correct output format. The datasheet for the BNO055 (IMU) and BME280 (barometer) are included in the references.
 
 # Additional Notes
 
-*hex example (delete when done):*
+**hex example (delete when done):**
 
 Do note that if you are trying to use Jupyter Notebooks to interact with the AXI IIC interface, the setup and communication will be a bit different. You will need to take a look at some of the Jupyter Notebooks reference code included with the documentation turn in for reference. Though it would be kind to note that setup and utilization is much easier when working with an HLS core connected directly to the AXI IIC interface, rather than from Jupyter Notebooks to AXI IIC. Also, if you are experiencing any troubles getting started with I2C, I recommend using a logic analyser and an Arduino board to see exactly what is being sent and received from the sensors.
 
 # References
 
-*hex example (delete when done):*
+**hex example (delete when done):**
 
 https://www.xilinx.com/support/documentation/ip_documentation/axi_iic/v2_0/pg090-axi-iic.pdf https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST-BME280_DS001-12.pdf https://cdn-shop.adafruit.com/datasheets/BST_BNO055_DS000_12.pdf
