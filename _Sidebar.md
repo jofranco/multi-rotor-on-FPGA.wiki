@@ -1,7 +1,7 @@
 ## Getting Started
-..* [Home] (https://github.com/jofranco/multi-rotor-on-FPGA/wiki)
-..* [Readme] (https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/README.md)
-..* [Getting Started with X8] (add link here)
+..* [Home](https://github.com/jofranco/multi-rotor-on-FPGA/wiki)
+..* [Readme](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/README.md)
+..* [Getting Started with X8](add link here)
 
 ## IP Cores
 ..* [AXI_SPI_Driver] (add link here)
