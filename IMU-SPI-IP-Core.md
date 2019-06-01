@@ -11,19 +11,22 @@ Being able to receive and utilize sensor data is important for any intelligent s
 **hex example (delete when done):**
 
 To get started, take a look at the AXI IIC Bus Interface documentation referenced below. This is what will be used to start communication to and from any devices connected to the PYNQ board. In the I2C IIC bus you’ll be interfacing with the following:
-RX FIFO (reg. 0x10C) — where your received data will end up
-TX FIFO (reg. 0x108) — where you send commands you want to send on the I2C sda and scl lines
-Control Register (reg. 0x100) — where you can configure modes and settings for the I2C core
-Status Register (reg. 0x104) — where you can check if the bus is busy, and determine if any input was received by the FIFOs
-RX FIFO PIRQ (reg. 0x120) — where you can set the maximum size of the RX FIFO
-RX FIFO OCY (reg. 0x118) — where you can see the current size of the RX FIFO
-TX FIFO OCY (reg. 0x114) — where you can see the current size of the TX FIFO
+
+* RX FIFO (reg. 0x10C) — where your received data will end up
+* TX FIFO (reg. 0x108) — where you send commands you want to send on the I2C sda and scl lines
+* Control Register (reg. 0x100) — where you can configure modes and settings for the I2C core
+* Status Register (reg. 0x104) — where you can check if the bus is busy, and determine if any input was received by the FIFOs
+* RX FIFO PIRQ (reg. 0x120) — where you can set the maximum size of the RX FIFO
+* RX FIFO OCY (reg. 0x118) — where you can see the current size of the RX FIFO
+* TX FIFO OCY (reg. 0x114) — where you can see the current size of the TX FIFO
+
 By using the above registers, you can simplify your I2C interactions to your sensors. All commands and responses will be sent via the RX and TX FIFOs in sequential order. So for example, if you’d like to request 6 bytes of data from a sensor at 0x28 with the data being at register 0x14, you’d do the following:
-Write to the TX FIFO 0x150: In the documentation, you’ll see that you are sending 10 bit messages to your TX FIFO containing more than just the information you are trying to send across the SDA line. Expressed in binary, this is your stop bit, start bit, 7 bit message, read / write bit. So to send the address we are wanting to write to (with the data register address), we are sending to the TX FIFO 0101010000 or 0x150.
-Write the data register address: 0x14.
-Ask to read the requested data from the sensor: 0x151, with the read/write bit set to 1 for reading.
-Send a message containing the amount of bytes expected to be returned with the stop bit. Send 0x206 to the TX FIFO.
-Now you should be able to read the received bytes sequentially from the RX FIFO. With the knowledge of how this core works, you can make modifications to get additional data, understand how the data is being received, as well as add entirely new sensors to the Sensor IP core.
+
+1. Write to the TX FIFO 0x150: In the documentation, you’ll see that you are sending 10 bit messages to your TX FIFO containing more than just the information you are trying to send across the SDA line. Expressed in binary, this is your stop bit, start bit, 7 bit message, read / write bit. So to send the address we are wanting to write to (with the data register address), we are sending to the TX FIFO 0101010000 or 0x150.
+2. Write the data register address: 0x14.
+3. Ask to read the requested data from the sensor: 0x151, with the read/write bit set to 1 for reading.
+4. Send a message containing the amount of bytes expected to be returned with the stop bit. Send 0x206 to the TX FIFO.
+5 Now you should be able to read the received bytes sequentially from the RX FIFO. With the knowledge of how this core works, you can make modifications to get additional data, understand how the data is being received, as well as add entirely new sensors to the Sensor IP core.
 
 # Function
 
