@@ -1,2 +1,3 @@
-Written by: Aaron Coffman (6/1/19)
+Written by: Aaron Coffman
+
 Modifications:
