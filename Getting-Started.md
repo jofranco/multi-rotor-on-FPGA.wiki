@@ -12,13 +12,19 @@ This tutorial and follow on pats of this project require Vivado Design Suite v20
 
 # Creating and Synthesizing an HLS IP Core using the X8 Multirotor repository
 
-The subdirectory "ip" contains functional HLS project files that can be opened directly in Vivado HLS. Alternatively a new HLS project can be generated and the source files added to the project individually.
+The subdirectory "ip" contains functional HLS project files that can be opened directly in Vivado HLS. Alternatively a new HLS project can be generated and the source files added to the project individually. The tutorial below uses the "Flight_Main" IP core as an example, however all IP cores will follow the same procedures.
+
+##### Opening HLS project files
+* Open Vivado HLS 2018.2 and open the Flight Main project:
+insert pic here
+
+* Once the pre-existing HLS project is open, you can navigate through the source files (flightMain.cpp, flightMain.hpp) and test bench files (main.cpp) as desired. Because this project has been previously generated, a solution already exists and the project settings have been preconfigured.
+ 
 
 # Creating a Vivado Block Design and Generating a Bitstream
 
-insert write-up here
 
-![test](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/IMG_2843.jpg)
+
 
 # Additional Notes
 
