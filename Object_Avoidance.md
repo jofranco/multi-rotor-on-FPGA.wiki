@@ -1,1 +1,2 @@
 This IP Core has not yet been created.
+The goal of this IP core would be to react to an interrupt that is triggered by on (or many) ultrasonic sensor(s) to avoid any object that may be detected. The maneuver would be based on the most recent IMU values. 
