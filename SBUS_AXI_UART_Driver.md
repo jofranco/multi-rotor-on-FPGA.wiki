@@ -4,7 +4,7 @@ Modern drone systems rely on high throughput and low latency for precision contr
 
 # Interface
 
-This IP core receives a single volatile int vector containing the UART byte data read from the Xilinx UART16550 IP core. 
+This IP core utilizes a single Digital GPIO interface pin on the PYNQ-Z1 board making hardware integration simple and quick. The IP core receives a single volatile int vector containing the UART byte data read from the Xilinx UART16550 IP core receive buffer and outputs a uint8_t vector containing the complete SBUS message from the X8R receiver. Because this is a serial interface and we must use a UART16550 to interface with the hardware, some configuration is required from the driver. The SBUS protocol mimics traditional UART with the byte framing and utilizes a 25 byte message protocol with a start and stop byte for synchronization. The data rate of SBUS is non-standard from most UARTs in that it utilizes a 100k BAUD rate (100k bits per second, 10us bit width) and sends a full message (25 bytes) every 9ms. This translates to an overall data rate of 22.222k bits/s. 
 
 **Hex Example (delete when done):**
 
