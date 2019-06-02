@@ -6,6 +6,8 @@ Modern drone systems rely on high throughput and low latency for precision contr
 
 This IP core utilizes a single Digital GPIO interface pin on the PYNQ-Z1 board making hardware integration simple and quick. The IP core receives a single volatile int vector containing the UART byte data read from the Xilinx UART16550 IP core receive buffer and outputs a uint8_t vector containing the complete SBUS message from the X8R receiver. Because this is a serial interface and we must use a UART16550 to interface with the hardware, some configuration is required from the driver. The SBUS protocol mimics traditional UART with the byte framing and utilizes a 25 byte message protocol with a start and stop byte for synchronization. The data rate of SBUS is non-standard from most UARTs in that it utilizes a 100k BAUD rate (100k bits per second, 10us bit width) and sends a full message (25 bytes) every 9ms. This translates to an overall data rate of 22.222k bits/s. 
 
+To get started utilizing the SBUS protocol take a look at [About AXI UART16550](https://www.xilinx.com/support/documentation/ip_documentation/axi_uart16550/v2_0/pg143-axi-uart16550.pdf) document referenced under Interface Protocols. We will be using the register definitions in this document to configure the UART16550 for our SBUS interface and reading the 
+
 **Hex Example (delete when done):**
 
 This IP takes a single ap_uint<6> that encodes the channels. Bit 0 is the status of channel 1 and so up the line. The output of this IP is 6 channels of unsigned int (uint32_t). These results are passed along to a normalization core.
