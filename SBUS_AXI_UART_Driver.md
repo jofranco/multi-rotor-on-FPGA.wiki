@@ -6,7 +6,15 @@ Modern drone systems rely on high throughput and low latency for precision contr
 
 This IP core utilizes a single Digital GPIO interface pin on the PYNQ-Z1 board making hardware integration simple and quick. The IP core receives a single volatile int vector containing the UART byte data read from the Xilinx UART16550 IP core receive buffer and outputs a uint8_t vector containing the complete SBUS message from the X8R receiver. Because this is a serial interface and we must use a UART16550 to interface with the hardware, some configuration is required from the driver. The SBUS protocol mimics traditional UART with the byte framing and utilizes a 25 byte message protocol with a start and stop byte for synchronization. The data rate of SBUS is non-standard from most UARTs in that it utilizes a 100k BAUD rate (100k bits per second, 10us bit width) and sends a full message (25 bytes) every 9ms. This translates to an overall data rate of 22.222k bits/s. 
 
-To get started utilizing the SBUS protocol take a look at [About AXI UART16550](https://www.xilinx.com/support/documentation/ip_documentation/axi_uart16550/v2_0/pg143-axi-uart16550.pdf) document referenced under Interface Protocols. We will be using the register definitions in this document to configure the UART16550 for our SBUS interface and reading the 
+To get started utilizing the SBUS protocol take a look at [About AXI UART16550](https://www.xilinx.com/support/documentation/ip_documentation/axi_uart16550/v2_0/pg143-axi-uart16550.pdf) document referenced under Interface Protocols. We will be using the register definitions in this document to configure the UART16550 for our SBUS interface and reading the data from the UART16550 receive buffer FIFO. The details of the required registers we are interfacing with are listed below:
+
+* LINE_CNTRL_REG (0x100C) - Primary control register, enables BAUD rate configuration and data exchange format configuration
+* DIV_LATCH_LSB (0x1000) - MSB of Divisor latch value, sets the divide rate for BAUD rate generation
+* DIV_LATCH_MSB (0x1004) - LSB of Divisor latch value, sets the divide rate for BAUD rate generation
+* FIFO_CNTRL_REG (0x1008) - FIFO control register, enables TX/RX FIFO and allows FIFO resets 
+* SCRATCH_REG (0x101C) - General purpose R/W register, used in our design as a "Who am I" for configuration validation
+* LINE_STATUS_REG (0x1014) - RX/TX general status, provides FIFO data ready and FIFO overflow status
+* RX_BUF_REG (0x1000) - RX FIFO register, holds received data bytes from X8R receiver
 
 **Hex Example (delete when done):**
 
