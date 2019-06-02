@@ -50,7 +50,7 @@ The subdirectory "ip" contains functional HLS project files that can be opened d
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/proj_set_sim.jpg)
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/proj_set_synth.jpg)
 
-
+* If you followed all of the steps above correctly, you should now be able to simulate, synthesize, and export the RTL IP for your block design.
 
 
 # Creating a Vivado Block Design and Generating a Bitstream
