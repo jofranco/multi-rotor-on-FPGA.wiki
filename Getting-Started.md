@@ -31,6 +31,25 @@ The subdirectory "ip" contains functional HLS project files that can be opened d
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/export_RTL.jpg)
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/export_RTL_dialog.jpg)
 
+##### Creating HLS project from scratch and using X8 source files
+* Open Vivado HLS 2018.2 and create a new project. This project can be created in a directory of your choosing, just make sure you know where that directory is so that you may find your project later. The name of the project can be of your choosing, it should be fitting for the IP however so that you can easily navigate to the design later. Once the name and directory are populated, click next to move through the New Project tool.
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/hls_new_proj.jpg)
+
+* For this tutorial, we are going to skip the "Add/Remove Files" for the "Design Files" and the "TestBench Files" for now. Click next until you arrive at the "Solution Configuration" window. Here you will provide the target clock rate (for our design we are using a 100 MHz FPGA clock, period of 10 ns) and we are targeting the ZYNQ-7020 on the PYNQ-Z1 (xc7z020clg400-1). You should leave the name of the solution as default "solution1" as all future solutions will follow this same convention. Once this is completed you can click "finish" to open the project.
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/hls_soln_config.jpg)
+
+* Now that we have a new project, we need to add the source files and the test bench so that we can run the C simulation and C synthesis as detailed above in "Opening HLS project files". MY preference is to add the source files and test bench files from the Explorer window, this places the files in the root directory of the project rather than one level up from the root (this happens when you create files during initial project setup that we skipped over). You will need to create three (3) source files for this example project, two "source" files and one "testBench" files. To do so you can right click on either "source" or testBench" and click "New File". We will name the two source files "flightMain.cpp" and "FlightMain.hpp" and the testBench file "main.cpp" as shown below.
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/create_src.jpg)
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/create_src_2.jpg)
+
+* Once the source files and test bench files are established, we need to then copy the code from the X8 HLS IP core source files into our newly created files. This can be done by opening the X8 source files and simply copy, paste, save in HLS. You must ensure that all of the appropriate include files are present before running a C simulation or synthesis, for each of our IP cores we utilize the "x8_common.hpp" include file for common #include items.
+
+* Once you have the source code saved into your project source files, we need to configure the project for simulation and synthesis. For this we will go to "Project Settings" under the "Project" menu. The settings for the project should be as shown below, and we will need to add our "top function" from the source files we created previously. If you do not have the source files as shown in the images below, go back and repeat the adding source files step. To add the top function, in the "Synthesis Settings" window you will clicj "Browse" and select the main function of the design. For this example you should see "flightmain" as the top function as shown below. Once you have these settings completed click OK.
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/proj_setting.jpg)
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/pro_set_gen.jpg)
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/proj_set_sim.jpg)
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/HLS_tutorial/proj_set_synth.jpg)
+
 
 
 
