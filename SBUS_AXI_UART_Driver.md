@@ -1,10 +1,10 @@
 # Overview
 
-**Hex Example (delete when done):**
-
-Any unmanned aerial system (UAS) needs a radio controller of some type. In our specific case, we used a FRSky OpenTX controller and receiver. You are free to use whatever system you would like, but we made certain assumptions because of this system. For hooking this into the board, we used the seperated channels and took channels 1-6 into the analog ports of the shield.
+Modern drone systems rely on high throughput and low latency for precision control. The old methods of interfacing with RC controllers (PWM) does not satisfy this requirement when the number of channels needing to be controlled starts to grow. To correct this issue, the introduction of a serial interface allows many channels (in our case 18 in total) to be transmitted and received on a single signal wire (as opposed to one wire per channel with PWM). This not only drastically reduces the number of physical connections to the hardware, but also increases throughput due to the nature of the interface. For our system we chose to use the FrSky open source RC system. There are many receivers available, we had a X8R on hand so we decided to use that for this project. Smaller equally capable receivers that are compatible with the FrSky system are also available and will also work with this driver (so long as SBUS is utilized). The FrSky X8R receiver utilizes a single wire serial interface leveraging the SBUS signal protocol. While the SBUS protocol does leverage some custom implementation, this interface largely mimics standard UART protocol.
 
 # Interface
+
+This IP core receives a single volatile int vector containing the UART byte data read from the Xilinx UART16550 IP core. 
 
 **Hex Example (delete when done):**
 
