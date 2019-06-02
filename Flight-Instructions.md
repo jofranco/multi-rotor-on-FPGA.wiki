@@ -1,4 +1,4 @@
-# Overview
+1. # Overview
 
 This document will go over how to start the system up and fly. You should have already looked at how to install the system as well as the physical components necessary. Please test without propellers to ensure all conventions are correct. As this is an experimental system, please take extreme care.
 
@@ -13,10 +13,10 @@ Per FAA Part 107, as well as common sense, you should check that your controller
 ## CHECKS - No Propellers
 
 1. Kill Switch 
-.. *Ensure that switching the Channel 5 switch on the controller to HIGH stops the motors immediately. There should be no delay.
-.. *Now set that switch LOW and make sure the motors start up.
-.. *You may need to switch this back and forth a few times to activate all ESCs
-.. *Keep the throttle LOW during this step
+  i. Ensure that switching the Channel 5 switch on the controller to HIGH stops the motors immediately. There should be no delay.
+  ii. Now set that switch LOW and make sure the motors start up.
+  iii. You may need to switch this back and forth a few times to activate all ESCs
+  iiii. Keep the throttle LOW during this step
 
 2. Thrust 
 Set the kill switch to allow motor output.
