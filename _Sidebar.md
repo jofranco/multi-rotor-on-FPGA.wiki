@@ -34,8 +34,8 @@
 
 
 ## Additional Resources
-* [The Physical System](xxxx)
-* [Flight Instructions](xxxx)
+* [The Physical System](https://github.com/jofranco/multi-rotor-on-FPGA/wiki/The-Physical-System)
+* [Flight Instructions](https://github.com/jofranco/multi-rotor-on-FPGA/wiki/Flight-Instructions)
 
 
 
