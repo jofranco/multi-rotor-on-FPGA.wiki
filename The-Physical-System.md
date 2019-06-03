@@ -1,22 +1,30 @@
 # Overview
 
-The best part about the X8 we are building is everything, you saw the picture on the homepage of the wiki right?
+The best part about the X8 we are building is everything, you saw the picture on the homepage of the wiki right? So in this write up, I am going to discuss the hardware components, general assembly of the drone, and peripheral devices. Drones in general require a fair amount of circuitry to perform all of the tasks we wish to give them. For this reason we load up the chassis with gadgetry that allows us better control of the vehicle, or adds a new level of autonomy. Each of the features require additional hardware and the appropriate software interfaces to perform the tasks. These interfaces provide the challenge and interest of building a drone of this type, and I will explain those below.
 
-This document will go over how to use the system. We will begn with how to assemble the system that we used. Next, we will explain how to turn on the system to run. Finally, we will explain how to edit the software.
-Assembly
+# Parts List
 
-# Chassis
+Below is the list of part you will need and want to purchase if you are trying to build the X8. I had to modify basically everything to make the hardware what it is now so keep that in mind. I had the advantage of a garage full of hand tools and small power tools along with a shop drill press, band saw, and sanding belts. The software configurations can be modified to accommodate alternate hardware configurations. 
 
-Before your UAV can fly, you need to build it. In our project, we used an F550 Flamewheel, but you should feel free to use any chassis and propulsion system you would like. Build the drone per the instructions. Something you should keep in mind is the electrical system for supplying power to the PYNQ board (5v USB or 9v barrel plug) and the RC Receiver (5v for us).
+
+
+# FPGA
+
+PYNQ-Z1
 
 # RC Receiver
 
-We used a Tarantus RC with an FrSky X8R receiver. We used the 8 ports to each connect to a single pin on the PYNQ board with a common ground. A good way to connect everything you need to the PYNQ board is through the use of the Arduino pins using a shield like this. See RC Receiver IP documentation.
+FrSky X8R Receiver
+
 
 # IMU
 
-We used an Adafruit Absolute Orientation sensor. The imu_driver IP is currently completely reliant on this sensor. Feel free to use another sensor, but be prepared to implement your owmn driver. This core is connected to 3v power and the SCL and SDA pins of the arduino ports. See imu_driver IP documentation.
+For the IMU we went with what was on hand, feel free to use a better one if you can. For us it is the **Digilent Pmod NAV: 9-axis IMU Plus Barometer** which plugs in directly to the PYNQ for convenience with standard 0.1 pitch headers.
 
-Barometer
+# Barometer
 
-We used a BME280. The barometer IP is completely dependent on this sensor but feel free to implement your own. We have not integrated this IP into the controller as of yet. If you do so, please fork and submit a pull request. This sensor is also connected to the SCL and SDA pins as well as 3v and GND. See Barometer IP documentation.
+Not used in this design.
+
+# Additional Notes
+
+Author: Aaron Coffman
