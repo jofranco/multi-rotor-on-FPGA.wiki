@@ -2,6 +2,8 @@
 
 This getting started page will help guide you through the Multi-Rotor-on-FPGA repository, as well as guide you through the process of synthesizing the HLS IP Cores used in this design, creating a custom Vivado block design with the IP Cores, synthesizing the Vivado block design to generate a bit stream, and loading the bit stream as an overlay on the PYNQ-Z1 board using Jupyter Notebooks. All HLS IP has been created with Vivado version 2018.2 on a Windows 10 based operating system.
 
+
+
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/X8_flight_controller_block_design.jpg)
 
 # Repository
