@@ -18,7 +18,7 @@ To get started utilizing the SBUS protocol take a look at [About AXI UART16550](
 
 The registers listed above are necessary to configure the Xilinx UART16550 core for our planned operation. UART serial interfaces follow a semi-standard protocol and we are only accountable for configuring the appropriate BAUD rate, data exchange format, and any features we would like to enable like FIFOs. For our interface we will be decoding what is known as SBUS, which is very similar to the Futaba RC protocol. SBUS utilizes a standard UART format where the transmitter, which in our case is the X8R receiver for our system, "floats low" to conserve power. This is known as a logic high return to zero configuration. A screen capture of a single SBUS packet is shown below for reference.
 
-![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/SBUS_packet_raw.jpg)
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/SBUS_packet_byte_decode.jpg)
 
 The UART16550 expects that we will be giving it a logic high return to one signal however, this is typical of all UART systems where the signal floats high during dead periods. To overcome this difference, we must then use an inverter to match the expected inputs. The FPGA makes quick work of this having plenty of gates to spare, so we use a Vector Logic core and set the type to "not" with a bit width of one. This then gives us the expected UART signaling into our UART16550 core and we can then begin capturing data.
 
