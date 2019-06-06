@@ -16,6 +16,21 @@ To get started utilizing the SBUS protocol take a look at [About AXI UART16550](
 * LINE_STATUS_REG (0x1014) - RX/TX general status, provides FIFO data ready and FIFO overflow status
 * RX_BUF_REG (0x1000) - RX FIFO register, holds received data bytes from X8R receiver
 
+The registers listed above are necessary to configure the Xilinx UART16550 core for our planned operation. UART serial interfaces follow a semi-standard protocol and we are only accountable for configuring the appropriate BAUD rate, data exchange format, and any features we would like to enable like FIFOs. For our interface we will be decoding what is known as SBUS, which is very similar to the Futaba RC protocol. SBUS utilizes a standard UART format where the transmitter, which in our case is the X8R receiver for our system, "floats low" to conserve power. This is known as a logic high return to zero configuration. A screen capture of a single SBUS packet is shown below for reference.
+
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/SBUS_packet_raw.jpg)
+
+The UART16550 expects that we will be giving it a logic high return to one signal however, this is typical of all UART systems where the signal floats high during dead periods. To overcome this difference, we must then use an inverter to match the expected inputs. The FPGA makes quick work of this having plenty of gates to spare, so we use a Vector Logic core and set the type to "not" with a bit width of one. This then gives us the expected UART signaling into our UART16550 core and we can then begin capturing data.
+
+For the SBUS protocol, each individual packet contains 25 bytes of data with the first being a START_BYTE = 0X0F and the last being a STOP_BYTE = 0x00. This allows us to easily frame each packet and synchronize our driver for capturing the data. Each packet contains 200 bits at a BAUD rate of 100k bits/s, this equates to a packet length of 3 ms for all 25 bytes of data. The X8R receiver can be configured to send more or less channels with a few speed options, for our setup we are sending all digital channels (18 total) over serial and outputting 8 analog channels on the receiver pins at a fast rate of 9 ms. This means a packet of data will arrive every 9 ms with a 6 ms dead period between each message. A screen capture of this is shown below for reference.
+
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/SBUS_packets.jpg)
+
+We can utilize this architecture to synchronize the UART driver IP core and ensure that we do not accidently start capturing data on a 0x0F that may appear in the middle of a packet. While this typically shouldn't occur with a UART, it does in our case because of the nature of the RC channels and how they are encoded so we must deal with it.
+
+This IP
+
+
 **Hex Example (delete when done):**
 
 This IP takes a single ap_uint<6> that encodes the channels. Bit 0 is the status of channel 1 and so up the line. The output of this IP is 6 channels of unsigned int (uint32_t). These results are passed along to a normalization core.
