@@ -1,1 +1,3 @@
-This IP core has not yet been created
+### This IP core has not yet been created
+
+This IP would take in range values from the AXI_Ultrasonic_Driver and determine if there are any objects to avoid. This logic would be dependent on an externally configurable fence that is set with the sonar sensors. The idea being to keep any and all detected objects outside of the fence. This core would pass the detection of an object to the Object_Avoidance IP core for further processing when required.
