@@ -20,9 +20,9 @@
 * [IMU SPI IP Core](https://github.com/jofranco/multi-rotor-on-FPGA/wiki/IMU-SPI-IP-Core)
 * [Sonar GPIO IP Core](https://github.com/jofranco/multi-rotor-on-FPGA/wiki/Sonar-GPIO-IP-Core)
 * [AXI IP Core Interfaces](https://github.com/jofranco/multi-rotor-on-FPGA/wiki/AXI-IP-Core-Interfaces)
-* [About AXI UART16550](https://www.xilinx.com/support/documentation/ip_documentation/axi_uart16550/v2_0/pg143-axi-uart16550.pdf)
-* [About AXI Quad SPI](https://www.xilinx.com/support/documentation/ip_documentation/axi_quad_spi/v3_2/pg153-axi-quad-spi.pdf)
-* [About AXI GPIO](https://www.xilinx.com/support/documentation/ip_documentation/axi_gpio/v2_0/pg144-axi-gpio.pdf)
+* [About AXI UART16550](https://www.xilinx.com/support/documentation/ip_documentation/axi_uart16550/v2_0/pg143-axi-uart16550.pdf) (external)
+* [About AXI Quad SPI](https://www.xilinx.com/support/documentation/ip_documentation/axi_quad_spi/v3_2/pg153-axi-quad-spi.pdf) (external)
+* [About AXI GPIO](https://www.xilinx.com/support/documentation/ip_documentation/axi_gpio/v2_0/pg144-axi-gpio.pdf) (external)
 
 ## Datasheets and Reference Manuals
 * [PYNQ-Z1 Reference Manual](https://reference.digilentinc.com/_media/reference/programmable-logic/pynq-z1/pynq-rm.pdf)
