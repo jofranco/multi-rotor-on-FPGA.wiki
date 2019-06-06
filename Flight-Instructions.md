@@ -15,7 +15,7 @@ Per FAA Part 107, as well as common sense, you should check that your controller
 
 ## CHECKS - No Propellers
 
-**hex example (delete when done):**
+**example (delete when done):**
 
 1. Kill Switch 
   * Ensure that switching the Channel 5 switch on the controller to HIGH stops the motors immediately. There should be no delay.
