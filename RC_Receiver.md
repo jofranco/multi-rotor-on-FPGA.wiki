@@ -11,7 +11,7 @@ FrSKY X8R Receiver
 * 11 bits per channel
 * channels color separated for effect
 * channel bit mapping
-  * number format -> [channel].[bit location]
+  * number format -> [channel #].[bit #]
 
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/SBUS_channel_bit_map.jpg)
 
