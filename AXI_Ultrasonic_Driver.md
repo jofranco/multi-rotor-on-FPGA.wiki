@@ -4,7 +4,7 @@ The HC SR04 Ultrasonic sensor requires a GPIO for trigger and echo pins. The int
 
 # Interface
 
-**Hex Example (delete when done):**
+This IP would not need an input. The results would be passed along to the Object Detect core. 
 
 This IP takes a single ap_uint<6> that encodes the channels. Bit 0 is the status of channel 1 and so up the line. The output of this IP is 6 channels of unsigned int (uint32_t). These results are passed along to a normalization core.
 
