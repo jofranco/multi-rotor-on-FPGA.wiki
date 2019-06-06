@@ -39,7 +39,7 @@ We can utilize this architecture to synchronize the UART driver IP core and ensu
 
 Each individual byte then contains 12 bits based on the above configuration, and will look like the following:
 
-start bit | bit 0, bit 1, bit 2, bit 3, bit 4, bit 5, bit 6, bit 7 | parity bit | stop bit | stop bit 
+start bit | bit 0 | bit 1 | bit 2 | bit 3 | bit 4 | bit 5 | bit 6 | bit 7 | parity bit | stop bit | stop bit 
 
 The UART16550 will capture the 8 data bits and we can then read each byte out of the receive buffer/FIFO. Once we have all 25 bytes we push them forward and prepare for capturing the next packet, they just keep coming like we want!
 
