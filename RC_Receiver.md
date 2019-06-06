@@ -1,12 +1,17 @@
 # Overview
 
-
+FrSKY X8R Receiver 
 
 # Interface
 
-
+* SBUS over UART
 
 # Function
+
+* 11 bits per channel
+* channels color separated for effect
+* channel bit mapping
+* * number format -> [channel].[bit location]
 
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/SBUS_channel_bit_map.jpg)
 
