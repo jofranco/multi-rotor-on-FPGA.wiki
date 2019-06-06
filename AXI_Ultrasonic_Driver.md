@@ -1,8 +1,6 @@
 # Overview
 
-**Hex Example (delete when done):**
-
-Any unmanned aerial system (UAS) needs a radio controller of some type. In our specific case, we used a FRSky OpenTX controller and receiver. You are free to use whatever system you would like, but we made certain assumptions because of this system. For hooking this into the board, we used the seperated channels and took channels 1-6 into the analog ports of the shield.
+The HC SR04 Ultrasonic sensor requires a GPIO for trigger and echo pins. The intention of this core was to drive the ultrasonic via AXI GPIO interface. This interface will issue a write high to trigger pin and sleep for a short amount of time. It will then issue a write low to trigger pin and then poll the echo pin for a response from the ultrasonic ping. This core would return the distance to the object via some mathematical procedures outlined in the Additional References below. 
 
 # Interface
 
@@ -16,12 +14,8 @@ This IP takes a single ap_uint<6> that encodes the channels. Bit 0 is the status
 
 This core takes the six input channels and counts the number of ticks that each channel is high per cycle. It passes these accumulator values on to a normalization core which should scale these values to the minimum and maximum to be expected.
 
-# Additional Notes
-
-**Hex Example (delete when done):**
-
-Before arriving at this core, the inputs from the RC should go through a synchronizer to ensure they are clean. If you do not synchronize the results, the inputs from the RC may not form a true square wave. It is very important that this has an interval of 1. Any higher and you may miss important rising or falling edges. Ensure teh RC Radio matches FLU conventions for corrections. Positive yaw is CCW, positive roll is to the right, positive pitch is forward.
-
 # Additional References
 
-https://www.xilinx.com/support/documentation/sw_manuals/xilinx2017_1/ug902-vivado-high-level-synthesis.pdf
+https://www.xilinx.com/products/intellectual-property/axi_gpio.html#documentation
+
+https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
