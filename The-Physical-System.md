@@ -17,8 +17,7 @@ Below is the list of part you will need and want to purchase if you are trying t
 * **Tx/Rx:** Taranis X9D+/X8R (Have QTY: 1)
 * **FPGA:** PYNQ-Z1 with ZYNQ 7020 SOC* (Have QTY: 4)
 
-Additional:
-Batteries (Have QTY: 4), wires, arduino shield breakout, propellers (Have a bunch), hover test fixture
+* **Additional:** Batteries (Have QTY: 4), wires, arduino shield breakout, propellers (Have a bunch), hover test fixture
 
 
 
