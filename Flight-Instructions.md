@@ -4,9 +4,10 @@ This document will go over how to start the system up and fly. You should have a
 
 # Startup
 
-**hex example (delete when done):**
+**add text here**
 
-First boot up the board with some onboard power supply. We used a 5v converter between the battery and motors to power the board as well as the receiver. When the system comes online, connect over ethernet or WiFi on port 9090 to open Jupyter Notebooks. If you have decided to use the custom Python drivers, create an instance of the HexOverlay which will start all cores and set default values. If you have decided not to use the custom Python drivers, you will need to set the PID constants, PWM constants, and RC Receiver values, then tell each core to autorestart (set the 0th word in each core’s S_AXILITE registers to 0x81). The system should now be running. If it is not, check each component and be sure you have everything connect correctly and each component is configured correctly.
+* python configuration
+* starting HLS IP cores
 
 # Flight Check
 
