@@ -22,30 +22,30 @@ The registers listed above are necessary to configure the Xilinx UART16550 core 
 
 The UART16550 expects that we will be giving it a logic high return to one signal however, this is typical of all UART systems where the signal floats high during dead periods. To overcome this difference, we must then use an inverter to match the expected inputs. The FPGA makes quick work of this having plenty of gates to spare, so we use a Vector Logic core and set the type to "not" with a bit width of one. This then gives us the expected UART signaling into our UART16550 core and we can then begin capturing data.
 
+The AXI_UART_Driver IP core has two master AXI interfaces (m_axi), one that communicates directly with the UART16550 and one that writes data out to the RC_Receiver core that will decode the SBUS data. The "uart_bus" port that communicates with the UART16550 is of type "volatile int" with register size 4k (0x1000) telling the hardware these values will be modified externally and we are allowing ourselves a buffer for the input. The data that is captured is then sent out over the second port "SBUS_data" which is of type "uint8_t" and again is size 4k. We are parsing the data bits in this driver so we only need 8 bits to represent each byte of data here.
+
+ # Function
+
 For the SBUS protocol, each individual packet contains 25 bytes of data with the first being a START_BYTE = 0X0F and the last being a STOP_BYTE = 0x00. This allows us to easily frame each packet and synchronize our driver for capturing the data. Each packet contains 200 bits at a BAUD rate of 100k bits/s, this equates to a packet length of 3 ms for all 25 bytes of data. The X8R receiver can be configured to send more or less channels with a few speed options, for our setup we are sending all digital channels (18 total) over serial and outputting 8 analog channels on the receiver pins at a fast rate of 9 ms. This means a packet of data will arrive every 9 ms with a 6 ms dead period between each message. A screen capture of this is shown below for reference.
 
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/SBUS_packets.jpg)
 
-We can utilize this architecture to synchronize the UART driver IP core and ensure that we do not accidently start capturing data on a 0x0F that may appear in the middle of a packet. While this typically shouldn't occur with a UART, it does in our case because of the nature of the RC channels and how they are encoded so we must deal with it.
+We can utilize this architecture to synchronize the UART driver IP core and ensure that we do not accidently start capturing data on a 0x0F that may appear in the middle of a packet. While this typically shouldn't occur with a UART, it does in our case because of the nature of the RC channels and how they are encoded so we must deal with it. The SBUS packet contains 25 bytes of data as mentioned previously, and we are interested in parsing that data from the packet so that we may send that to the RC_Receiver core. To do this the configuration of the UART16550 is key. For our implementation, the UART interface is configured as follows:
 
-This IP
+* BAUD rate: 100k
+* Data bits: 8
+* Stop bits: 2
+* Parity:    Even
 
+Each individual byte then contains 12 bits based on the above configuration, and will look like the following:
 
-**Hex Example (delete when done):**
+start bit | bit 0, bit 1, bit 2, bit 3, bit 4, bit 5, bit 6, bit 7 | parity bit | stop bit | stop bit 
 
-This IP takes a single ap_uint<6> that encodes the channels. Bit 0 is the status of channel 1 and so up the line. The output of this IP is 6 channels of unsigned int (uint32_t). These results are passed along to a normalization core.
-
- # Function
-
-**Hex Example (delete when done):**
-
-This core takes the six input channels and counts the number of ticks that each channel is high per cycle. It passes these accumulator values on to a normalization core which should scale these values to the minimum and maximum to be expected.
+The UART16550 will capture the 8 data bits and we can then read each byte out of the receive buffer/FIFO. Once we have all 25 bytes we push them forward and prepare for capturing the next packet, they just keep coming like we want!
 
 # Additional Notes
 
-**Hex Example (delete when done):**
-
-Before arriving at this core, the inputs from the RC should go through a synchronizer to ensure they are clean. If you do not synchronize the results, the inputs from the RC may not form a true square wave. It is very important that this has an interval of 1. Any higher and you may miss important rising or falling edges. Ensure teh RC Radio matches FLU conventions for corrections. Positive yaw is CCW, positive roll is to the right, positive pitch is forward.
+All raw input channels from the X8R range from 172 to 1811 in decimal value. These ranges represent both positive and negative stick values and will be scaled at a later stage to be more usable. We clip the raw input data to be contained between 200 and 1800 to make things easier, and this gives us a nice mid stick value of ~1000 in decimal for processing.
 
 # Additional References
 
