@@ -5,7 +5,10 @@ Our quadcopter currently supports the following flight modes: Horizon, Rate and 
 Flight Main takes in rc commands and object avoidance command of data type ap_fixed<13,3>. It selects the final command to be sent to the PIDs of data type ap_fixed<13,3> as well. If ARM Flag is not set then commands are set to zero.
 
  # Function
-Flight Main selection is made according to Flight Mode selected. 
+Flight Main selection is made according to Flight Mode and Arm state selected. 
+
+* ARM = 0  ->  Set Command to 0
+* ARM = 1  ->  Pass RC Command
 
 * Flight Mode = 0  ->  RATE MODE
 * Flight Mode = 1  ->  HORIZON MODE
