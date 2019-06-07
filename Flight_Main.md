@@ -7,8 +7,8 @@ Flight Main takes in rc commands and object avoidance command of data type ap_fi
  # Function
 Flight Main selection is made according to Flight Mode and Arm state selected. 
 
-* ARM = 0  ->  Set Command to 0
-* ARM = 1  ->  Pass RC Command
+* ARM State = 0  ->  Set Command to 0
+* ARM State = 1  ->  Pass RC Command
 
 * Flight Mode = 0  ->  RATE MODE
 * Flight Mode = 1  ->  HORIZON MODE
