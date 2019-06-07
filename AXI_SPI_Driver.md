@@ -15,4 +15,4 @@ Before arriving at this core, please ensure understanding of the AXI Quad SPI an
 
 # Additional References
 
-https://www.xilinx.com/support/documentation/sw_manuals/xilinx2017_1/ug902-vivado-high-level-synthesis.pdf
+https://www.xilinx.com/support/documentation/ip_documentation/axi_quad_spi/v3_2/pg153-axi-quad-spi.pdf
