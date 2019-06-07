@@ -1,5 +1,5 @@
 # Overview
-Our quadcopter currently supports the following flight modes: Horizon, Rate and Object Avoidance. The commands vary for each Flight Mode therefore it is necessary to have a core dictate which command to use and pass to the PIDs. Flight_Main behaves as a mux, selecting commands based on flight mode input from user. It also forces the motors to idle and prevents roll, pitch, yaw if ARM flag is not set. 
+Our quadcopter currently supports the following flight modes: Horizon, Rate and Object Avoidance. The commands vary for each Flight Mode therefore it is necessary to have a core dictate which command to use and pass to the PIDs. Flight_Main behaves as a mux, selecting commands based on flight mode input from user. It also forces the motors to zero if the ARM flag is not set and will allow the motors to idle when it is. 
 
 # Interface
 Flight Main takes in rc commands and object avoidance command of data type ap_fixed<13,3>. It selects the final command to be sent to the PIDs of data type ap_fixed<13,3> as well. If ARM Flag is not set then commands are set to idle.
