@@ -18,8 +18,14 @@ Below is the list of part you will need and want to purchase if you are trying t
 * **GPS:** Digilent PMOD GPS (Have QTY: 1)
 * **Tx/Rx:** Taranis X9D+/X8R (Have QTY: 1)
 * **FPGA:** PYNQ-Z1 with ZYNQ 7020 SOC* (Have QTY: 4)
+
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/Taranis_X9D_Plus.jpg)
   
 * **Additional:** Batteries (Have QTY: 4), wires, arduino shield breakout, propellers (Have a bunch), hover test fixture
+
+### Just for fun some images of the building of the X8.
+
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/X8_ESC_wiring.jpg)
 
 
 
