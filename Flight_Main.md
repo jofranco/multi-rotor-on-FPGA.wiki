@@ -6,9 +6,10 @@ Flight Main takes in rc commands and object avoidance command of data type ap_fi
 
  # Function
 Flight Main selection is made according to Flight Mode selected. 
-0 RATE MODE
-1 HORIZON MODE
-2 HORIZON OBJ AVD MODE
+
+* Flight Mode = 0  ->  RATE MODE
+* Flight Mode = 1  ->  HORIZON MODE
+* Flight Mode = 2  ->  HORIZON OBJ AVD MODE
 
 ![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/Flight_Main_high_level.jpg)
 
