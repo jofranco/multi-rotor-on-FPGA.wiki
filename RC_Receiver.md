@@ -1,6 +1,6 @@
 # Overview
 
-FrSKY X8R Receiver 
+The RC Receiver HLS FrSKY X8R Receiver 
 
 # Interface
 
