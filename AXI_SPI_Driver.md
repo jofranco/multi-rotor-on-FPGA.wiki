@@ -9,10 +9,9 @@ The overall function of this core is to grab raw data from the Nav Sensor and mo
 
 ![SPI Driver State Machine](https://user-images.githubusercontent.com/9487477/59084615-b7c0d380-88b0-11e9-9758-515083ca120e.jpg)
 # Additional Notes
+Before arriving at this core, please ensure understanding of the AXI Quad SPI and most importantly the SPI communication protocol. Below is snapshot of the Vivado AXI Quad SPI settings that we used. In order to debug problems with the State Machine I also recommend using an oscilloscope to probe clock, Slave Select, MISO and MOSI data lines.
 
-**Hex Example (delete when done):**
-
-Before arriving at this core, please ensure understanding of the AXI Quad SPI and most importantly the SPI communication protocol. In order to configure the AXI Quad SPI to the correct settings on your 
+<img width="1189" alt="Vivado Quad SPI Settings" src="https://user-images.githubusercontent.com/9487477/59085694-5a2e8600-88b4-11e9-94bb-8d88cd83fa84.png">
 
 # Additional References
 
