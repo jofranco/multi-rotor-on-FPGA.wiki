@@ -1,8 +1,5 @@
 # Overview
-
-**Hex Example (delete when done):**
-
-Any unmanned aerial system (UAS) needs a radio controller of some type. In our specific case, we used a FRSky OpenTX controller and receiver. You are free to use whatever system you would like, but we made certain assumptions because of this system. For hooking this into the board, we used the seperated channels and took channels 1-6 into the analog ports of the shield.
+We used SPI communication protocol to talk with our Navigation Sensor. The SPI communication protocol requires one master and can support many slaves. In order to communicate with an external SPI sensor, we leveraged the Xilinx AXI Quad SPI, this provides us with an intermediary component to talk with the sensor. We built a custom driver that controls the Quad SPI through an SPI Bus which in turn allowed us to write/read to the Nav sensor. This is a custom driver that we developed.
 
 # Interface
 
