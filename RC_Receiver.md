@@ -1,10 +1,10 @@
 # Overview
 
-The RC Receiver HLS FrSKY X8R Receiver 
+The RC Receiver core is powered by a FrSKY X8R Receiver using the SBUS protocol. This core is responsible for parsing the raw serial UART data from the UART16550 IP core. This is accomplished by some bit masking that allows us to grab only the bits of interest with each transaction. Once the data is parsed into channels, the IP core scales the active channels for use in the PID controllers. 
 
 # Interface
 
-* SBUS over UART
+The RC_Receiver IP core 
 
 # Function
 
