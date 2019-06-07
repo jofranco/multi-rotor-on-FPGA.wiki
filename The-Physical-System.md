@@ -6,6 +6,8 @@ The best part about the X8 we are building is everything, you saw the picture on
 
 Below is the list of part you will need and want to purchase if you are trying to build the X8. I had to modify basically everything to make the hardware what it is now so keep that in mind. I had the advantage of a garage full of hand tools and small power tools along with a shop drill press, band saw, and sanding belts. The software configurations can be modified to accommodate alternate hardware configurations should you want to change the current design. 
 
+![](https://github.com/jofranco/multi-rotor-on-FPGA/blob/master/Repo_Content/Pictures/SAGA_E450_V3_1.jpg)
+
 ## X8 Multirotor Part List:
 
 * **Frame:** X4/X8 Saga E450 V3 (Have QTY: 1)
