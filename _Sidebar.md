@@ -25,7 +25,7 @@ External Links:
 * [About AXI UART16550](https://www.xilinx.com/support/documentation/ip_documentation/axi_uart16550/v2_0/pg143-axi-uart16550.pdf)
 * [About AXI Quad SPI](https://www.xilinx.com/support/documentation/ip_documentation/axi_quad_spi/v3_2/pg153-axi-quad-spi.pdf)
 * [About AXI GPIO](https://www.xilinx.com/support/documentation/ip_documentation/axi_gpio/v2_0/pg144-axi-gpio.pdf)
-* [About AXI] (https://www.xilinx.com/support/documentation/ip_documentation/axi_ref_guide/latest/ug1037-vivado-axi-reference-guide.pdf)
+* [About AXI](https://www.xilinx.com/support/documentation/ip_documentation/axi_ref_guide/latest/ug1037-vivado-axi-reference-guide.pdf)
 
 ## Datasheets and Reference Manuals
 * [PYNQ-Z1 Reference Manual](https://reference.digilentinc.com/_media/reference/programmable-logic/pynq-z1/pynq-rm.pdf)
